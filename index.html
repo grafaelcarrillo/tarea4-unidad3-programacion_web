@@ -8,8 +8,73 @@
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-  <div>
-    <h1></h1>
+  <hr class="barra_amarilla">
+
+  <div class="contenedor_logo">
+    <img src="imagenes/logo_cabecera.png" alt="logo cabecera">
   </div>
+
+  <div class="contenedor_azul">
+    <h1>DÉJANOS CONOCERTE</h1>
+    <hr class="linea_roja">
+  </div>
+
+  <div>
+    <div>
+      <h2>¡ Compártenos tu información !</h2>
+      <p>Déjanos tus datos personales y nosotros nos comunicaremos contigo lo más pronto posible.</p>
+    </div>
+
+    <form action="whatever.php" method="post">
+      <div>
+        <input type="text" placeholder="Nombre Completo *">
+
+        <input type="email" placeholder="Correo Electrónico *">
+
+        <input type="tel" placeholder="Celular *">
+
+        <input type="text" placeholder="Ciudad">
+
+        <input type="text" placeholder="Localidad">
+      </div>
+
+      <div>
+        <input type="text" placeholder="Estado">
+
+        <input type="text" placeholder="Colonia">
+
+        <select name="frutas" id="frutas">
+          <option value="">Elige tu área de interés *</option>
+          <option value="banana">Banana</option>
+          <option value="naranja">Naranja</option>
+        </select>
+
+        <label for="persona_fisica">
+          <input type="radio" name="persona" id="persona_fisica" value="persona_fisica">
+          Persona Física
+        </label>
+
+        <label for="persona_moral">
+          <input type="radio" name="persona" id="persona_moral" value="persona_moral">
+          Persona Moral
+        </label>
+
+
+      </div>
+
+      <button type="submit">Enviar</button>
+
+    </form>
+
+
+
+  </div>
+  <div>
+    <h3>Gustavo Rafael Carrillo Huchím</h3>
+    <h3>7SB</h3>
+    <h3>Programación Web</h3>
+  </div>
+
+
 </body>
 </html>

@@ -15,3 +15,29 @@ body{
   border: 2px, red, solid;
   margin: auto;
 }
+.barra_amarilla{
+  background-color: #F89100;
+  height: 25px;
+  width: 100%;
+}
+
+.contenedor_logo{
+  width: 100%;
+  background-color: #041237;
+  text-align: center;
+  padding: 20px 0;
+}
+.contenedor_azul{
+  width: 100%;
+  background-color: #EFF2F7;
+  text-align: center;
+  padding: 20px 0;
+  height: 75px;
+}
+.linea_roja{
+  width: 40px;
+  background-color: #C3110F;
+  height: 5px;
+  margin: auto;
+  margin-top: 25px;
+}
