@@ -6,6 +6,7 @@
   <title>Tarea 4</title>
   <meta name="Tarea 4" content="Tarea 4.- Validación Formulario con Javascript"/>
   <link rel="stylesheet" href="estilos.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
 <body>
   <hr class="barra_amarilla">
@@ -19,62 +20,150 @@
     <hr class="linea_roja">
   </div>
 
-  <div>
-    <div>
+  <div class="contenedor_formulario">
+    <div class="contenedor_texto_formulario">
       <h2>¡ Compártenos tu información !</h2>
       <p>Déjanos tus datos personales y nosotros nos comunicaremos contigo lo más pronto posible.</p>
     </div>
 
-    <form action="whatever.php" method="post">
-      <div>
-        <input type="text" placeholder="Nombre Completo *">
+    <form action="whatever.php" method="post" name="Form" id="formulario">
 
-        <input type="email" placeholder="Correo Electrónico *">
+      <div class="contenedores_formulario">
+        <input type="text" placeholder="Nombre Completo *" name="Nombre_completo" id="nombre_c">
 
-        <input type="tel" placeholder="Celular *">
+        <input type="email" placeholder="Correo Electrónico *" name="Correo_electronico" id="correo_e">
 
-        <input type="text" placeholder="Ciudad">
+        <input type="tel" placeholder="Celular *" name="Celular" id="numero_c">
 
-        <input type="text" placeholder="Localidad">
+        <input type="text" placeholder="Ciudad" name="Ciudad" id="ciudad">
+
+        <input type="text" placeholder="Localidad" name="Localidad" id="localidad">
       </div>
 
-      <div>
-        <input type="text" placeholder="Estado">
+      <div class="contenedores_formulario">
+        <input type="text" placeholder="Estado" name="Estado" id="estado">
 
-        <input type="text" placeholder="Colonia">
+        <input type="text" placeholder="Colonia" name="Colonia" id="colonia">
 
-        <select name="frutas" id="frutas">
+        <select name="areas" id="areas_interes">
           <option value="">Elige tu área de interés *</option>
-          <option value="banana">Banana</option>
-          <option value="naranja">Naranja</option>
+          <option value="cajas">Cajas</option>
+          <option value="servicios">Servicios</option>
+          <option value="asesoramiento">Asesoramiento Financiero</option>
+          <option value="gestoría_y_cobranza">Gestoría y Cobranza</option>
+          <option value="crédito">Crédito</option>
+          <option value="jurídico">Jurídico</option>
+          <option value="archivo">Archivo</option>
+          <option value="mercadotecnia">Mercadotecnia</option>
+          <option value="diligencias">Diligencias</option>
+          <option value="compras">Compras</option>
+          <option value="intendencia">Intendencia</option>
+          <option value="auditoría">Auditoría</option>
+          <option value="capital_humano">Capital Humano</option>
+          <option value="mantenimiento">Mantenimiento</option>
+          <option value="sistemas">Sistemas</option>
+          <option value="contabilidad">Contabilidad</option>
+          <option value="administración">Administración</option>
         </select>
 
-        <label for="persona_fisica">
-          <input type="radio" name="persona" id="persona_fisica" value="persona_fisica">
-          Persona Física
-        </label>
+        <div class="contenedor_input_radio">
 
-        <label for="persona_moral">
-          <input type="radio" name="persona" id="persona_moral" value="persona_moral">
-          Persona Moral
-        </label>
+          <label class="input_radio">
+            <input type="radio" name="tipo_persona" value="fisica" class="persona_fm"/>
+            Persona Física
+          </label>
+
+          <label class="input_radio">
+            <input type="radio" name="tipo_persona" value="moral" class="persona_fm"/>
+            Persona Moral
+          </label>
+
+        </div>
 
 
       </div>
 
-      <button type="submit">Enviar</button>
+      <button type="submit" class="red_button">Enviar</button>
 
     </form>
 
 
 
   </div>
-  <div>
+  <div class="contenedor_final">
     <h3>Gustavo Rafael Carrillo Huchím</h3>
     <h3>7SB</h3>
     <h3>Programación Web</h3>
   </div>
 
+  <script>
+    $(document).ready(function() {
+      $("form").submit(function(event) {
+        event.preventDefault(); // Evita el envío del formulario
+
+        // Validar campos obligatorios
+        let nombre = $("#nombre").val();
+        let correo = $("#correo_e").val();
+        let celular = $("#numero_c").val();
+        let ciudad = $("#ciudad").val();
+        let localidad = $("#localidad").val();
+        let areaInteres = $("#areas_interes").val();
+        let expresionCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        let expresionTelefono = /^\d+$/;
+
+        // if (nombre === "" || correo === "" || celular === "" || areaInteres === null || tipoPersona === undefined) {
+        //   alert("Por favor, completa todos los campos obligatorios.");
+        //   return;
+        // }
+
+        if (nombre === "") {
+          alert("Por favor, ingresa tu nombre.");
+          $("#nombre").focus();
+          return false;
+        }
+
+        if (correo === "") {
+          alert("Por favor, ingresa tu correo electrónico.");
+          $("#correo_e").focus();
+          return false;
+        }
+
+        if (celular === "") {
+          alert("Por favor, ingresa tu número de celular.");
+          $("#numero_c").focus();
+          return false;
+        }
+
+        // Validar formato de correo electrónico
+        if (!expresionCorreo.test(correo)) {
+          alert("Por favor, ingresa un correo electrónico válido.");
+          $("#correo_e").focus();
+          return;
+        }
+
+        // Validar formato de número de teléfono (solo dígitos)
+        if (!expresionTelefono.test(celular)) {
+          alert("Por favor, ingresa un número de teléfono válido (solo dígitos).");
+          $("#numero_c").focus();
+          return;
+        }
+        if (areaInteres === "") {
+          alert("Por favor, selecciona una área de interés.");
+          $("#areas_interes").focus();
+          return false;
+        }
+
+         if (!$(".persona_fm").is(":checked")) {
+          alert("Por favor, selecciona un tipo de persona.");
+          $(".persona_fm").first().focus();
+          return false;
+        }
+
+        // Si todas las validaciones pasan, puedes enviar el formulario o mostrar un mensaje de éxito
+        alert("Formulario enviado correctamente.");
+      });
+    });
+  </script>
 
 </body>
 </html>

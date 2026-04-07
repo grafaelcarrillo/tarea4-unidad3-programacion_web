@@ -41,3 +41,80 @@ body{
   margin: auto;
   margin-top: 25px;
 }
+.contenedor_formulario{
+  margin: auto;
+  width: 1000px;
+  border-radius: 10px;
+  padding: 15px;
+  border: #01648E solid 3px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+.contenedor_texto_formulario{
+  text-align: center;
+}
+.contenedor_texto_formulario h2{
+  color: #EF8F04;
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+.contenedor_texto_formulario p{
+  color: #333;
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+.contenedores_formulario{
+  display: inline-block;
+  width: 49.7%;
+  vertical-align: top;
+  padding: 0 10px 0 10px;
+}
+.contenedores_formulario input{
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 2px #DEDEDE solid;
+  border-radius: 5px;
+}
+.contenedores_formulario input::placeholder{
+  color: #7F7F7F;
+}
+select{
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 2px #DEDEDE solid;
+  border-radius: 5px;
+}
+.contenedor_input_radio{
+  height: 46px;
+  text-align: left;
+}
+.input_radio {
+  font-size: 18px;
+  color: #333;
+  font-weight: 400;
+  margin-right: 20px;
+}
+.input_radio input[type="radio"] {
+  width: 14px;
+  height: 14px;
+}
+.red_button{
+  background-color: #C51110;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  display: block;
+  width: 60%;
+  margin-left: 10px;
+}
+.contenedor_final{
+  width: 100%;
+  background-color: #041237;
+  text-align: center;
+  padding: 20px 0;
+  color: white;
+}
