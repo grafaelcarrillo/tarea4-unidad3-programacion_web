@@ -26,7 +26,7 @@
       <p>Déjanos tus datos personales y nosotros nos comunicaremos contigo lo más pronto posible.</p>
     </div>
 
-    <form action="whatever.php" method="post" name="Form" id="formulario">
+    <form action="whatever.php" method="get" name="Form" id="formulario">
 
       <div class="contenedores_formulario">
         <input type="text" placeholder="Nombre Completo *" name="Nombre_completo" id="nombre_c">
@@ -83,7 +83,7 @@
 
       </div>
 
-      <button type="submit" class="red_button">Enviar</button>
+      <button type="submit" class="red_button" id="btn_enviar">Enviar</button>
 
     </form>
 
@@ -98,27 +98,22 @@
 
   <script>
     $(document).ready(function() {
-      $("form").submit(function(event) {
-        event.preventDefault(); // Evita el envío del formulario
+      $("#btn_enviar").click(function(event) {
+        event.preventDefault();
 
         // Validar campos obligatorios
-        let nombre = $("#nombre").val();
-        let correo = $("#correo_e").val();
-        let celular = $("#numero_c").val();
-        let ciudad = $("#ciudad").val();
-        let localidad = $("#localidad").val();
+        let nombre = $("#nombre_c").val().trim();
+        let correo = $("#correo_e").val().trim();
+        let celular = $("#numero_c").val().trim();
+        let ciudad = $("#ciudad").val().trim();
+        let localidad = $("#localidad").val().trim();
         let areaInteres = $("#areas_interes").val();
         let expresionCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         let expresionTelefono = /^\d+$/;
 
-        // if (nombre === "" || correo === "" || celular === "" || areaInteres === null || tipoPersona === undefined) {
-        //   alert("Por favor, completa todos los campos obligatorios.");
-        //   return;
-        // }
-
         if (nombre === "") {
           alert("Por favor, ingresa tu nombre.");
-          $("#nombre").focus();
+          $("#nombre_c").focus();
           return false;
         }
 
@@ -134,33 +129,32 @@
           return false;
         }
 
-        // Validar formato de correo electrónico
         if (!expresionCorreo.test(correo)) {
           alert("Por favor, ingresa un correo electrónico válido.");
           $("#correo_e").focus();
-          return;
+          return false;
         }
 
-        // Validar formato de número de teléfono (solo dígitos)
         if (!expresionTelefono.test(celular)) {
           alert("Por favor, ingresa un número de teléfono válido (solo dígitos).");
           $("#numero_c").focus();
-          return;
+          return false;
         }
+
         if (areaInteres === "") {
           alert("Por favor, selecciona una área de interés.");
           $("#areas_interes").focus();
           return false;
         }
 
-         if (!$(".persona_fm").is(":checked")) {
+        if (!$(".persona_fm").is(":checked")) {
           alert("Por favor, selecciona un tipo de persona.");
-          $(".persona_fm").first().focus();
           return false;
         }
 
-        // Si todas las validaciones pasan, puedes enviar el formulario o mostrar un mensaje de éxito
+        // Corregido: Agregado '#' para seleccionar por ID
         alert("Formulario enviado correctamente.");
+        $("#formulario")[0].submit(); 
       });
     });
   </script>
